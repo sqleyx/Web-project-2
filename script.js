@@ -1,7 +1,5 @@
-// API: open.er-api.com, бесплатный, без ключа, поддерживает CORS.
 const API = "https://open.er-api.com/v6/latest/";
 
-// Запасные курсы к USD на случай, если API недоступен (приблизительные).
 const FALLBACK = {
   USD: 1, EUR: 0.86, GBP: 0.75, RUB: 80, KGS: 87.5, KZT: 520,
   UZS: 12000, CNY: 7.1, JPY: 150, TRY: 42, AED: 3.67, INR: 85
@@ -15,7 +13,7 @@ const els = {
   status: $("status"), card: $("card"), chips: $("chips")
 };
 
-let rates = FALLBACK; // курсы относительно базы
+let rates = FALLBACK;
 let names = null;
 
 try { names = new Intl.DisplayNames(["ru"], { type: "currency" }); } catch (e) {}
@@ -56,7 +54,6 @@ async function loadRates(code) {
   els.card.classList.remove("loading");
 }
 
-// Курс from -> to через любую базу
 function rate(from, to) {
   const f = rates[from], t = rates[to];
   if (!f || !t) return null;
