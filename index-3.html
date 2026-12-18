@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конвертер валют</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Конвертер валют</h1>
+    <p class="sub">Актуальные курсы через открытый API, ключ не нужен.</p>
+
+    <section class="card" id="card">
+      <label for="amount">Сумма</label>
+      <input id="amount" class="amount" type="number" inputmode="decimal" min="0" step="any" value="100">
+
+      <div class="pair">
+        <div>
+          <label for="from">Из</label>
+          <select id="from"></select>
+        </div>
+        <button class="swap" id="swap" type="button" aria-label="Поменять валюты местами">⇄</button>
+        <div>
+          <label for="to">В</label>
+          <select id="to"></select>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="from" id="fromText"></div>
+        <div class="to" id="toText">…</div>
+        <div class="rate" id="rateText"></div>
+      </div>
+
+      <div class="status" id="status">Загрузка курсов…</div>
+    </section>
+
+    <section class="popular">
+      <h2>100 USD сейчас</h2>
+      <div class="chips" id="chips"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
